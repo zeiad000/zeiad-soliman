@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Zeiad Soliman | AI Engineer &amp; Data Analyst Portfolio</title>
+  <meta name="title" content="Zeiad Soliman | AI Engineer &amp; Data Analyst Portfolio" />
+  <meta name="description" content="Personal portfolio of Zeiad Soliman — AI Engineer, Data Analyst, Machine Learning Enthusiast, and Front-End Developer specializing in intelligent systems and modern web solutions." />
+  <meta name="keywords" content="Zeiad Soliman, AI Engineer, Artificial Intelligence, Data Analysis, Machine Learning, XGBoost, Python, Front-End Developer, Portfolio" />
+  <meta name="author" content="Zeiad Soliman" />
+  <meta name="theme-color" content="#0B132B" id="meta-theme-color" />
+
+  <!-- Open Graph / Social Sharing Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Zeiad Soliman | AI Engineer &amp; Data Analyst" />
+  <meta property="og:description" content="Explore AI, Machine Learning, Data Analysis, and Front-End Development projects by Zeiad Soliman." />
+  <meta property="og:image" content="assets/images/profile.jpg" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%235BC0BE'/%3E%3Cstop offset='100%25' stop-color='%233A506B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Poppins,sans-serif' font-weight='700' font-size='26' fill='%235BC0BE'%3EZS%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Poppins (EN) & Cairo (AR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme/language flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('zs-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', theme === 'dark' ? '#0B132B' : '#EEEEEE');
+        }
+        var savedLang = localStorage.getItem('zs-lang');
+        if (savedLang === 'ar') {
+          document.documentElement.setAttribute('lang', 'ar');
+          document.documentElement.setAttribute('dir', 'rtl');
+        }
+      } catch (e) {
+        /* Fallback silently if storage is restricted */
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Skip to Main Content for Keyboard Accessibility -->
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to main content</a>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__ring"></div>
+      <span class="preloader__logo">ZS</span>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Custom Mouse Cursor (Desktop pointer devices only) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Fixed Background Canvas & Soft Gradient Blobs -->
+  <canvas id="particle-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob--1"></div>
+    <div class="bg-blob bg-blob--2"></div>
+    <div class="bg-blob bg-blob--3"></div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================================================
+       STICKY GLASS NAVBAR
+       ========================================================= -->
+  <header class="header" id="site-header">
+    <nav class="navbar container" aria-label="Primary navigation" data-i18n-aria-label="nav.ariaLabel">
+      <a href="#home" class="navbar__logo" aria-label="Zeiad Soliman Home">
+        <span class="logo-badge">ZS</span>
+        <span class="logo-text" data-i18n="brand.name">Zeiad Soliman</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="#home" class="nav-link is-active" data-nav="home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-nav="about" data-i18n="nav.about">About</a></li>
+        <li><a href="#education" class="nav-link" data-nav="education" data-i18n="nav.education">Education</a></li>
+        <li><a href="#experience" class="nav-link" data-nav="experience" data-i18n="nav.experience">Experience</a></li>
+        <li><a href="#skills" class="nav-link" data-nav="skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-nav="projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#services" class="nav-link" data-nav="services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#testimonials" class="nav-link" data-nav="testimonials" data-i18n="nav.testimonials">Testimonials</a></li>
+        <li><a href="#certificates" class="nav-link" data-nav="certificates" data-i18n="nav.certificates">Certificates</a></li>
+        <li><a href="#contact" class="nav-link" data-nav="contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <!-- Navbar Utility Controls -->
+      <div class="navbar__actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          data-i18n-aria-label="controls.themeAria"
+          title="Toggle Dark/Light Mode"
+        >
+          <!-- Sun Icon (shown in dark mode to switch to light) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon Icon (shown in light mode to switch to dark) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="lang-btn"
+          id="lang-toggle"
+          aria-label="Switch language"
+          data-i18n-aria-label="controls.langAria"
+        >
+          <span class="lang-btn__label" id="lang-label">AR</span>
+        </button>
+
+        <a
+          href="assets/cv/Zeiad_Ahmed_Soliman%20CV.pdf"
+          download="Zeiad_Ahmed_Soliman_CV.pdf"
+          class="btn btn--primary btn--sm navbar__cv js-download-cv"
+          data-magnetic
+          data-i18n="nav.downloadCv"
+        >
+          Download CV
+        </a>
+
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburger-btn"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          data-i18n-aria-label="controls.menuAria"
+        >
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer & Backdrop -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer__header">
+      <a href="#home" class="navbar__logo mobile-drawer__logo">
+        <span class="logo-badge">ZS</span>
+        <span class="logo-text" data-i18n="brand.name">Zeiad Soliman</span>
+      </a>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu" data-i18n-aria-label="controls.closeMenuAria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <ul class="mobile-drawer__links">
+      <li><a href="#home" class="drawer-link is-active" data-nav="home" data-i18n="nav.home">Home</a></li>
+      <li><a href="#about" class="drawer-link" data-nav="about" data-i18n="nav.about">About</a></li>
+      <li><a href="#education" class="drawer-link" data-nav="education" data-i18n="nav.education">Education</a></li>
+      <li><a href="#experience" class="drawer-link" data-nav="experience" data-i18n="nav.experience">Experience</a></li>
+      <li><a href="#skills" class="drawer-link" data-nav="skills" data-i18n="nav.skills">Skills</a></li>
+      <li><a href="#projects" class="drawer-link" data-nav="projects" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="#services" class="drawer-link" data-nav="services" data-i18n="nav.services">Services</a></li>
+      <li><a href="#testimonials" class="drawer-link" data-nav="testimonials" data-i18n="nav.testimonials">Testimonials</a></li>
+      <li><a href="#certificates" class="drawer-link" data-nav="certificates" data-i18n="nav.certificates">Certificates</a></li>
+      <li><a href="#contact" class="drawer-link" data-nav="contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <div class="mobile-drawer__footer">
+      <a
+        href="assets/cv/Zeiad_Ahmed_Soliman%20CV.pdf"
+        download="Zeiad_Ahmed_Soliman_CV.pdf"
+        class="btn btn--primary btn--full js-download-cv"
+        data-i18n="nav.downloadCv"
+      >
+        Download CV
+      </a>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main id="main-content">
+
+    <!-- 1. HOME / HERO SECTION -->
+    <section class="section hero" id="home" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        <div class="hero__content" data-parallax="0.12">
+          <div class="hero__badge" data-reveal="fade-up">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Available for AI &amp; Web Innovation</span>
+          </div>
+
+          <h1 class="hero__title" id="hero-heading" data-reveal="fade-up" data-delay="100" data-i18n="hero.heading">
+            Hello, Hi, I'm Zeiad Soliman — an AI Engineer passionate about Artificial Intelligence, Data Analysis, and building innovative technology solutions.
+          </h1>
+
+          <p class="hero__roles" data-reveal="fade-up" data-delay="150">
+            <span class="hero__roles-prefix" data-i18n="hero.rolePrefix">Specializing as:</span>
+            <span class="typewriter" id="typewriter-text" aria-live="polite">AI Engineer</span><span class="typewriter__cursor" aria-hidden="true">|</span>
+          </p>
+
+          <div class="hero__cta" data-reveal="fade-up" data-delay="200">
+            <a href="#projects" class="btn btn--primary" data-magnetic>
+              <span data-i18n="hero.ctaProjects">View Projects</span>
+              <svg class="btn__icon btn__icon--flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn--outline" data-magnetic data-i18n="hero.ctaContact">
+              Contact Me
+            </a>
+            <a
+              href="assets/cv/Zeiad_Ahmed_Soliman%20CV.pdf"
+              download="Zeiad_Ahmed_Soliman_CV.pdf"
+              class="btn btn--ghost js-download-cv"
+              data-magnetic
+            >
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="hero.ctaCv">Download CV</span>
+            </a>
+          </div>
+
+          <div class="hero__socials" data-reveal="fade-up" data-delay="250">
+            <a
+              href="https://www.linkedin.com/in/zeiad-soliman"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+              aria-label="LinkedIn profile"
+              data-magnetic
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="https://github.com/zeiad000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+              aria-label="GitHub profile"
+              data-magnetic
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual" data-reveal="zoom-in" data-delay="150" data-parallax="-0.08">
+          <div class="hero__avatar-frame">
+            <div class="hero__avatar-glow" aria-hidden="true"></div>
+            <!-- TODO: replace assets/images/profile.jpg with your personal photo -->
+            <img
+              src="Profile.jpeg"
+              alt="Zeiad Soliman — AI Engineer and Data Analyst"
+              class="hero__avatar-img"
+              width="420"
+              height="420"
+            />
+            <div class="hero__floating-chip hero__floating-chip--top" aria-hidden="true">
+              <span class="chip-dot"></span>
+              <span data-i18n="hero.chipAi">AI &amp; ML</span>
+            </div>
+            <div class="hero__floating-chip hero__floating-chip--bottom" aria-hidden="true">
+              <span class="chip-dot"></span>
+              <span data-i18n="hero.chipData">Data Analysis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll down to About section" data-i18n-aria-label="hero.scrollAria">
+        <span class="scroll-indicator__mouse">
+          <span class="scroll-indicator__wheel"></span>
+        </span>
+        <span class="scroll-indicator__text" data-i18n="hero.scrollDown">Scroll Down</span>
+      </a>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section__header" data-reveal="fade-up">
+          <span class="section__eyebrow" data-i18n="about.eyebrow">Who I Am</span>
+          <h2 class="section__title" id="about-heading" data-i18n="about.title">About Me</h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__illustration glass-card" data-reveal="fade-right" data-spotlight>
+            <div class="about__code-window">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="about__svg-wrap">
+                <!-- Clean AI Neural Mesh Illustration -->
+                <svg class="about__neural-svg" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <g class="neural-lines" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.6">
+                    <line x1="65" y1="60" x2="180" y2="48" />
+                    <line x1="65" y1="60" x2="180" y2="130" />
+                    <line x1="65" y1="130" x2="180" y2="48" />
+                    <line x1="65" y1="130" x2="180" y2="130" />
+                    <line x1="65" y1="130" x2="180" y2="212" />
+                    <line x1="65" y1="200" x2="180" y2="130" />
+                    <line x1="65" y1="200" x2="180" y2="212" />
+                    <line x1="180" y1="48" x2="295" y2="95" />
+                    <line x1="180" y1="130" x2="295" y2="95" />
+                    <line x1="180" y1="130" x2="295" y2="165" />
+                    <line x1="180" y1="212" x2="295" y2="165" />
+                  </g>
+                  <g class="neural-nodes">
+                    <circle cx="65" cy="60" r="10" class="node-accent" />
+                    <circle cx="65" cy="130" r="10" class="node-accent" />
+                    <circle cx="65" cy="200" r="10" class="node-accent" />
+                    <circle cx="180" cy="48" r="12" class="node-primary" />
+                    <circle cx="180" cy="130" r="14" class="node-accent" />
+                    <circle cx="180" cy="212" r="12" class="node-primary" />
+                    <circle cx="295" cy="95" r="12" class="node-accent" />
+                    <circle cx="295" cy="165" r="12" class="node-primary" />
+                  </g>
+                </svg>
+                <div class="about__visual-caption">
+                  <span class="caption-tag" data-i18n="about.visualTag">AI &amp; Data-Driven Engineering</span>
+                  <p data-i18n="about.visualSub">Turning complex datasets into actionable intelligence &amp; seamless user experiences.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__content" data-reveal="fade-left">
+            <p class="about__text" data-i18n="about.bio">
+              I am an Artificial Intelligence Engineer passionate about technology, programming, and innovation. I specialize in AI and Data Analysis, with a strong interest in developing intelligent solutions, solving complex problems, and continuously improving my technical skills.
+            </p>
+
+            <div class="about__stats">
+              <div class="stat-card glass-card" data-spotlight>
+                <span class="stat-card__value">
+                  <span data-counter="6" data-suffix="+">0</span>
+                </span>
+                <span class="stat-card__label" data-i18n="about.statCertificates">Certificates</span>
+              </div>
+
+              <div class="stat-card glass-card" data-spotlight>
+                <span class="stat-card__value">
+                  <span data-counter="5" data-suffix="+">0</span>
+                </span>
+                <span class="stat-card__label" data-i18n="about.statTrainings">Trainings &amp; Programs</span>
+              </div>
+
+              <div class="stat-card glass-card" data-spotlight>
+                <span class="stat-card__value">
+                  <span data-counter="7" data-suffix="+">0</span>
+                </span>
+                <span class="stat-card__label" data-i18n="about.statServices">Core Tech Domains</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MY EDUCATION SECTION -->
+    <section class="section section--alt" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section__header" data-reveal="fade-up">
+          <span class="section__eyebrow" data-i18n="education.eyebrow">Academic Background</span>
+          <h2 class="section__title" id="education-heading" data-i18n="education.title">My Education</h2>
+        </div>
+
+        <div class="education__wrap" data-reveal="fade-up" data-delay="100">
+          <article class="education-card glass-card" data-spotlight>
+            <div class="education-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div class="education-card__body">
+              <span class="education-card__badge" data-i18n="education.badge">Undergraduate Degree</span>
+              <h3 class="education-card__title" data-i18n="education.faculty">Faculty of Artificial Intelligence</h3>
+              <p class="education-card__institution" data-i18n="education.university">Egyptian Russian University (ERU)</p>
+              <p class="education-card__desc" data-i18n="education.desc">
+                Focused on Artificial Intelligence foundations, Machine Learning algorithms, Data Analysis, programming methodologies, and intelligent systems engineering.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MY EXPERIENCE SECTION -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section__header" data-reveal="fade-up">
+          <span class="section__eyebrow" data-i18n="experience.eyebrow">Journey &amp; Milestones</span>
+          <h2 class="section__title" id="experience-heading" data-i18n="experience.title">Professional Experience &amp; Training</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline__line" aria-hidden="true"></div>
+
+          <article class="timeline__item timeline__item--start" data-reveal="fade-right">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card glass-card" data-spotlight>
+              <span class="timeline__tag" data-i18n="experience.items.0.tag">Volunteering</span>
+              <h3 class="timeline__role" data-i18n="experience.items.0.title">Volunteer – UN-Habitat</h3>
+              <p class="timeline__desc" data-i18n="experience.items.0.desc">
+                Participated in volunteering and event organization activities.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline__item timeline__item--end" data-reveal="fade-left">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card glass-card" data-spotlight>
+              <span class="timeline__tag" data-i18n="experience.items.1.tag">Technical Training</span>
+              <h3 class="timeline__role" data-i18n="experience.items.1.title">Machine Learning &amp; Data Analysis – NTI</h3>
+              <p class="timeline__desc" data-i18n="experience.items.1.desc">
+                Completed training in Machine Learning and Data Analysis.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline__item timeline__item--start" data-reveal="fade-right">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card glass-card" data-spotlight>
+              <span class="timeline__tag" data-i18n="experience.items.2.tag">Web Training</span>
+              <h3 class="timeline__role" data-i18n="experience.items.2.title">Web Development – ITI</h3>
+              <p class="timeline__desc" data-i18n="experience.items.2.desc">
+                Completed a Web Development course.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline__item timeline__item--end" data-reveal="fade-left">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card glass-card" data-spotlight>
+              <span class="timeline__tag" data-i18n="experience.items.3.tag">Programming Training</span>
+              <h3 class="timeline__role" data-i18n="experience.items.3.title">C++ Programming – Huawei</h3>
+              <p class="timeline__desc" data-i18n="experience.items.3.desc">
+                Completed C++ programming training.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline__item timeline__item--start" data-reveal="fade-right">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card glass-card" data-spotlight>
+              <span class="timeline__tag" data-i18n="experience.items.4.tag">University Training</span>
+              <h3 class="timeline__role" data-i18n="experience.items.4.title">Python Programming – Egyptian Russian University (ERU)</h3>
+              <p class="timeline__desc" data-i18n="experience.items.4.desc">
+                Completed Python programming training.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline__item timeline__item--end" data-reveal="fade-left">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card glass-card" data-spotlight>
+              <span class="timeline__tag" data-i18n="experience.items.5.tag">Workshop</span>
+              <h3 class="timeline__role" data-i18n="experience.items.5.title">Workshop Attendee – Police Academy Research Center</h3>
+              <p class="timeline__desc" data-i18n="experience.items.5.desc">
+                Attended a workshop titled "The Role of Government Institutions in Countering Plans to Destabilize States."
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY SKILLS SECTION -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section__header" data-reveal="fade-up">
+          <span class="section__eyebrow" data-i18n="skills.eyebrow">Capabilities</span>
+          <h2 class="section__title" id="skills-heading" data-i18n="skills.title">My Skills</h2>
+        </div>
+
+        <!-- Skill Group Filter Tabs -->
+        <div class="skills__tabs" role="tablist" aria-label="Skill categories" data-reveal="fade-up">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-skill-tab="all" data-i18n="skills.tabAll">All Skills</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-skill-tab="technical" data-i18n="skills.tabTech">Technical Skills</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-skill-tab="soft" data-i18n="skills.tabSoft">Soft Skills</button>
+        </div>
+
+        <div class="skills__grid" id="skills-grid">
+          <!-- Technical Skills Column -->
+          <div class="skills__panel glass-card" data-skill-group="technical" data-reveal="fade-right" data-spotlight>
+            <h3 class="skills__group-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span data-i18n="skills.technicalTitle">Technical Skills</span>
+            </h3>
+
+            <div class="skill-bars">
+              <div class="skill-bar">
+                <div class="skill-bar__meta">
+                  <span class="skill-bar__name" data-i18n="skills.tech.0">Artificial Intelligence (AI)</span>
+                  <span class="skill-bar__pct">90%</span>
+                </div>
+                <div class="skill-bar__track"><div class="skill-bar__fill" data-progress="90"></div></div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="skill-bar__meta">
+                  <span class="skill-bar__name" data-i18n="skills.tech.1">Machine Learning</span>
+                  <span class="skill-bar__pct">88%</span>
+                </div>
+                <div class="skill-bar__track"><div class="skill-bar__fill" data-progress="88"></div></div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="skill-bar__meta">
+                  <span class="skill-bar__name" data-i18n="skills.tech.2">Data Analysis</span>
+                  <span class="skill-bar__pct">90%</span>
+                </div>
+                <div class="skill-bar__track"><div class="skill-bar__fill" data-progress="90"></div></div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="skill-bar__meta">
+                  <span class="skill-bar__name" data-i18n="skills.tech.3">Python Programming</span>
+                  <span class="skill-bar__pct">92%</span>
+                </div>
+                <div class="skill-bar__track"><div class="skill-bar__fill" data-progress="92"></div></div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="skill-bar__meta">
+                  <span class="skill-bar__name" data-i18n="skills.tech.4">C++ Programming</span>
+                  <span class="skill-bar__pct">82%</span>
+                </div>
+                <div class="skill-bar__track"><div class="skill-bar__fill" data-progress="82"></div></div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="skill-bar__meta">
+                  <span class="skill-bar__name" data-i18n="skills.tech.5">Web Development</span>
+                  <span class="skill-bar__pct">86%</span>
+                </div>
+                <div class="skill-bar__track"><div class="skill-bar__fill" data-progress="86"></div></div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="skill-bar__meta">
+                  <span class="skill-bar__name" data-i18n="skills.tech.6">Problem Solving</span>
+                  <span class="skill-bar__pct">91%</span>
+                </div>
+                <div class="skill-bar__track"><div class="skill-bar__fill" data-progress="91"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Soft Skills Column -->
+          <div class="skills__panel glass-card" data-skill-group="soft" data-reveal="fade-left" data-spotlight>
+            <h3 class="skills__group-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span data-i18n="skills.softTitle">Soft Skills</span>
+            </h3>
+
+            <div class="soft-skills__grid">
+              <div class="soft-pill">
+                <span class="soft-pill__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </span>
+                <span class="soft-pill__text" data-i18n="skills.soft.0">Teamwork &amp; Collaboration</span>
+              </div>
+
+              <div class="soft-pill">
+                <span class="soft-pill__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </span>
+                <span class="soft-pill__text" data-i18n="skills.soft.1">Communication Skills</span>
+              </div>
+
+              <div class="soft-pill">
+                <span class="soft-pill__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </span>
+                <span class="soft-pill__text" data-i18n="skills.soft.2">Event Organization</span>
+              </div>
+
+              <div class="soft-pill">
+                <span class="soft-pill__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                </span>
+                <span class="soft-pill__text" data-i18n="skills.soft.3">Adaptability</span>
+              </div>
+
+              <div class="soft-pill">
+                <span class="soft-pill__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </span>
+                <span class="soft-pill__text" data-i18n="skills.soft.4">Leadership</span>
+              </div>
+
+              <div class="soft-pill">
+                <span class="soft-pill__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </span>
+                <span class="soft-pill__text" data-i18n="skills.soft.5">Time Management</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FEATURED PROJECTS SECTION -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section__header" data-reveal="fade-up">
+          <span class="section__eyebrow" data-i18n="projects.eyebrow">Selected Work</span>
+          <h2 class="section__title" id="projects-heading" data-i18n="projects.title">Featured Projects</h2>
+        </div>
+
+        <!-- Copy any .project-card block inside .projects__grid to add more projects -->
+        <div class="projects__grid">
+          <article class="project-card project-card--featured glass-card" data-reveal="fade-up" data-tilt data-spotlight>
+            <div class="project-card__media">
+              <!-- TODO: replace with your project screenshot -->
+              <img
+                src="assets/images/Background project cars.jpeg"
+                alt="AutoWorth AI – Smart Price Negotiator dashboard screenshot"
+                loading="lazy"
+                width="450"
+                height="800"
+              />
+              <span class="project-card__badge" data-i18n="projects.featuredBadge">Featured AI Project</span>
+            </div>
+
+            <div class="project-card__body">
+              <h3 class="project-card__title" data-i18n="projects.p1.title">AutoWorth AI – Smart Price Negotiator</h3>
+              <p class="project-card__desc" data-i18n="projects.p1.desc">
+                An AI-powered used car price prediction system designed to help buyers make smarter purchasing decisions. The project uses Machine Learning and the XGBoost algorithm to estimate the fair market value of a used car based on its brand, model, year, mileage, engine specifications, fuel type, and other features. The system compares the predicted price with the seller's asking price, classifies the deal as Overpriced, Fair Price, or Underpriced, and provides a suggested negotiation range to help users make informed decisions.
+              </p>
+
+              <h4 class="project-card__subtitle" data-i18n="projects.featuresTitle">Key Features</h4>
+              <ul class="project-card__features">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span data-i18n="projects.p1.features.0">Used Car Price Prediction using XGBoost.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span data-i18n="projects.p1.features.1">Machine Learning model evaluation and optimization.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span data-i18n="projects.p1.features.2">Automated price classification.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span data-i18n="projects.p1.features.3">Smart negotiation recommendations.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span data-i18n="projects.p1.features.4">Interactive dashboard built with Streamlit.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span data-i18n="projects.p1.features.5">Data visualization and model performance insights.</span>
+                </li>
+              </ul>
+
+              <div class="project-card__tags" aria-label="Technologies used">
+                <span class="tech-chip">Python</span>
+                <span class="tech-chip">Machine Learning</span>
+                <span class="tech-chip">XGBoost</span>
+                <span class="tech-chip">Scikit-learn</span>
+                <span class="tech-chip">Pandas</span>
+                <span class="tech-chip">NumPy</span>
+                <span class="tech-chip">Streamlit</span>
+                <span class="tech-chip">Plotly</span>
+              </div>
+
+              <div class="project-card__actions">
+                <!-- TODO: put your AutoWorth AI GitHub repository URL here -->
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-magnetic>
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path>
+                  </svg>
+                  <span data-i18n="projects.githubBtn">GitHub Repo</span>
+                </a>
+                <!-- TODO: put your Live Demo URL here -->
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--outline" data-magnetic>
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  <span data-i18n="projects.demoBtn">Live Demo</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MY SERVICES SECTION -->
+    <section class="section section--alt" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section__header" data-reveal="fade-up">
+          <span class="section__eyebrow" data-i18n="services.eyebrow">What I Offer</span>
+          <h2 class="section__title" id="services-heading" data-i18n="services.title">My Services</h2>
+        </div>
+
+        <div class="services__grid">
+          <article class="service-card glass-card" data-reveal="fade-up" data-delay="0" data-tilt data-spotlight>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.items.0.title">Front-End Development</h3>
+            <p class="service-card__desc" data-i18n="services.items.0.desc">Building fast, responsive, and accessible web interfaces with clean modern standards.</p>
+          </article>
+
+          <article class="service-card glass-card" data-reveal="fade-up" data-delay="60" data-tilt data-spotlight>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path></svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.items.1.title">Machine Learning</h3>
+            <p class="service-card__desc" data-i18n="services.items.1.desc">Designing predictive models, feature pipelines, and data-driven AI solutions.</p>
+          </article>
+
+          <article class="service-card glass-card" data-reveal="fade-up" data-delay="120" data-tilt data-spotlight>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.items.2.title">Python Development</h3>
+            <p class="service-card__desc" data-i18n="services.items.2.desc">Writing clean automation scripts, analytical workflows, and Streamlit applications.</p>
+          </article>
+
+          <article class="service-card glass-card" data-reveal="fade-up" data-delay="180" data-tilt data-spotlight>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path></svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.items.3.title">UI/UX Design</h3>
+            <p class="service-card__desc" data-i18n="services.items.3.desc">Crafting intuitive user journeys, glassmorphism layouts, and engaging visual systems.</p>
+          </article>
+
+          <article class="service-card glass-card" data-reveal="fade-up" data-delay="240" data-tilt data-spotlight>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.items.4.title">JavaScript Development</h3>
+            <p class="service-card__desc" data-i18n="services.items.4.desc">Creating interactive, dynamic ES6+ features and smooth browser experiences.</p>
+          </article>
+
+          <article class="service-card glass-card" data-reveal="fade-up" data-delay="300" data-tilt data-spotlight>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line></svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.items.5.title">C++ Programming</h3>
+            <p class="service-card__desc" data-i18n="services.items.5.desc">Implementing efficient algorithms, data structures, and performance-critical logic.</p>
+          </article>
+
+          <article class="service-card glass-card" data-reveal="fade-up" data-delay="360" data-tilt data-spotlight>
+            <div class="service-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.items.6.title">HTML &amp; CSS Development</h3>
+            <p class="service-card__desc" data-i18n="services.items.6.desc">Structuring semantic markup and pixel-accurate, responsive CSS architectures.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TESTIMONIALS & FEEDBACK SECTION -->
+    <section class="section" id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section__header" data-reveal="fade-up">
+          <span class="section__eyebrow" data-i18n="testimonials.eyebrow">Reviews &amp; Feedback</span>
+          <h2 class="section__title" id="testimonials-heading" data-i18n="testimonials.title">Testimonials</h2>
+        </div>
+
+        <!-- Testimonials Carousel -->
+        <div class="carousel glass-card" id="testimonial-carousel" data-reveal="fade-up" aria-roledescription="carousel" aria-label="Client and peer testimonials">
+          <div class="carousel__viewport" id="carousel-viewport">
+            <div class="carousel__track" id="carousel-track">
+              <!-- Populated dynamically and safely via textContent in js/main.js -->
+            </div>
+          </div>
+
+          <div class="carousel__controls">
+            <button type="button" class="icon-btn carousel__btn" id="carousel-prev" aria-label="Previous testimonial" data-i18n-aria-label="testimonials.prevAria">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <div class="carousel__dots" id="carousel-dots" role="tablist" aria-label="Testimonial slides"></div>
+            <button type="button" class="icon-btn carousel__btn" id="carousel-next" aria-label="Next testimonial" data-i18n-aria-label="testimonials.nextAria">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Visitor Feedback Form -->
+        <div class="feedback-box glass-card" data-reveal="fade-up" data-delay="100" data-spotlight>
+          <h3 class="feedback-box__title" data-i18n="testimonials.formTitle">Leave Your Feedback</h3>
+          <p class="feedback-box__subtitle" data-i18n="testimonials.formSubtitle">Worked with me or reviewed my projects? Share your experience below.</p>
+
+          <!--
+            INTEGRATION NOTE:
+            Currently feedback is stored locally in localStorage and rendered immediately into the carousel.
+            To connect to Formspree, EmailJS, or a backend API later, replace or extend the submit handler
+            in js/main.js (handleFeedbackSubmit) with a fetch('https://formspree.io/f/YOUR_ID', { method: 'POST', ... }) call.
+          -->
+          <form class="form" id="feedback-form" novalidate>
+            <div class="form__row">
+              <div class="form__group">
+                <label class="form__label" for="fb-name" data-i18n="form.nameLabel">Full Name</label>
+                <input
+                  type="text"
+                  id="fb-name"
+                  name="name"
+                  class="form__input"
+                  placeholder="Enter your name"
+                  data-i18n-placeholder="form.namePlaceholder"
+                  required
+                  autocomplete="name"
+                />
+                <span class="form__error" id="fb-name-error" role="alert"></span>
+              </div>
+
+              <div class="form__group">
+                <label class="form__label" for="fb-email" data-i18n="form.emailLabel">Email Address</label>
+                <input
+                  type="email"
+                  id="fb-email"
+                  name="email"
+                  class="form__input"
+                  placeholder="you@example.com"
+                  data-i18n-placeholder="form.emailPlaceholder"
+                  required
+                  autocomplete="email"
+                />
+                <span class="form__error" id="fb-email-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form__group">
+              <span class="form__label" id="rating-label" data-i18n="testimonials.ratingLabel">Rating</span>
+              <div class="star-rating" role="radiogroup" aria-labelledby="rating-label" id="star-rating">
+                <button type="button" class="star-btn is-active" data-rating="1" aria-label="1 star" aria-checked="false" role="radio">★</button>
+                <button type="button" class="star-btn is-active" data-rating="2" aria-label="2 stars" aria-checked="false" role="radio">★</button>
+                <button type="button" class="star-btn is-active" data-rating="3" aria-label="3 stars" aria-checked="false" role="radio">★</button>
+                <button type="button" class="star-btn is-active" data-rating="4" aria-label="4 stars" aria-checked="false" role="radio">★</button>
+                <button type="button" class="star-btn is-active" data-rating="5" aria-label="5 stars" aria-checked="true" role="radio">★</button>
+                <input type="hidden" id="fb-rating" name="rating" value="5" />
+              </div>
+            </div>
+
+            <div class="form__group">
+              <label class="form__label" for="fb-message" data-i18n="testimonials.messageLabel">Your Feedback</label>
+              <textarea
+                id="fb-message"
+                name="message"
+                rows="4"
+                class="form__input form__textarea"
+                placeholder="Write your feedback here..."
+                data-i18n-placeholder="testimonials.messagePlaceholder"
+                required
+              ></textarea>
+              <span class="form__error" id="fb-message-error" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn--primary" data-magnetic data-i18n="testimonials.submitBtn">
+              Submit Feedback
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CERTIFICATES SECTION -->
+    <section class="section section--alt" id="certificates" aria-labelledby="certificates-heading">
+      <div class="container">
+        <div class="section__header" data-reveal="fade-up">
+          <span class="section__eyebrow" data-i18n="certificates.eyebrow">Credentials</span>
+          <h2 class="section__title" id="certificates-heading" data-i18n="certificates.title">Certificates</h2>
+        </div>
+
+        <!-- Rendered dynamically from CERTIFICATES array in js/main.js -->
+        <div class="certificates__grid" id="certificates-grid"></div>
+      </div>
+    </section>
+
+    <!-- CV UPLOAD / PREVIEW UTILITY PANEL -->
+    <section class="section cv-section" id="cv" aria-labelledby="cv-heading">
+      <div class="container">
+        <div class="cv-panel glass-card" data-reveal="fade-up" data-spotlight>
+          <div class="cv-panel__info">
+            <span class="section__eyebrow" data-i18n="cv.eyebrow">Curriculum Vitae</span>
+            <h2 class="cv-panel__title" id="cv-heading" data-i18n="cv.title">Resume &amp; Instant CV Preview</h2>
+            <p class="cv-panel__desc" data-i18n="cv.desc">
+              Download my CV directly or choose a local CV file (.pdf, .doc, .docx) to test and preview the Download CV buttons immediately in your browser.
+            </p>
+            <p class="cv-panel__note" data-i18n="cv.prodNote">
+              Active CV file: assets/cv/Zeiad_Ahmed_Soliman CV.pdf.
+            </p>
+          </div>
+
+          <div class="cv-panel__actions">
+            <a
+              href="assets/cv/Zeiad_Ahmed_Soliman%20CV.pdf"
+              download="Zeiad_Ahmed_Soliman_CV.pdf"
+              class="btn btn--primary js-download-cv"
+              data-magnetic
+            >
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="cv.downloadBtn">Download CV</span>
+            </a>
+
+            <label class="btn btn--outline cv-upload-label" for="cv-file-input" data-magnetic>
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span data-i18n="cv.uploadBtn">Upload / Preview CV</span>
+            </label>
+            <input
+              type="file"
+              id="cv-file-input"
+              class="sr-only"
+              accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            />
+            <span class="cv-panel__status" id="cv-file-status" data-i18n="cv.defaultStatus">Using default: assets/cv/Zeiad_Ahmed_Soliman CV.pdf</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. GET IN TOUCH (CONTACT) SECTION -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section__header" data-reveal="fade-up">
+          <span class="section__eyebrow" data-i18n="contact.eyebrow">Let's Connect</span>
+          <h2 class="section__title" id="contact-heading" data-i18n="contact.title">Get In Touch</h2>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__cards" data-reveal="fade-right">
+            <a
+              href="https://wa.me/201559737199"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card glass-card"
+              data-spotlight
+            >
+              <div class="contact-card__icon contact-card__icon--wa" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.08c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.47.12.65-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.38z"></path>
+                </svg>
+              </div>
+              <div class="contact-card__body">
+                <h3 class="contact-card__title" data-i18n="contact.whatsappTitle">WhatsApp</h3>
+                <p class="contact-card__value" dir="ltr">+201559737199</p>
+                <span class="contact-card__cta" data-i18n="contact.whatsappCta">Chat on WhatsApp →</span>
+              </div>
+            </a>
+
+            <a href="mailto:zeiadahmed64@gmail.com" class="contact-card glass-card" data-spotlight>
+              <div class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="contact-card__body">
+                <h3 class="contact-card__title" data-i18n="contact.emailTitle">Gmail</h3>
+                <p class="contact-card__value" dir="ltr">zeiadahmed64@gmail.com</p>
+                <span class="contact-card__cta" data-i18n="contact.emailCta">Send an Email →</span>
+              </div>
+            </a>
+
+            <div class="contact-card glass-card" data-spotlight>
+              <div class="contact-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="contact-card__body">
+                <h3 class="contact-card__title" data-i18n="contact.locationTitle">Location</h3>
+                <p class="contact-card__value" data-i18n="contact.locationValue">Egypt • Remote &amp; On-site</p>
+                <span class="contact-card__cta" data-i18n="contact.locationCta">Open to AI &amp; Web Projects</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact__form-wrap glass-card" data-reveal="fade-left" data-spotlight>
+            <h3 class="contact__form-title" data-i18n="contact.formTitle">Send Message</h3>
+            <form class="form" id="contact-form" novalidate>
+              <div class="form__group">
+                <label class="form__label" for="ct-name" data-i18n="form.nameLabel">Full Name</label>
+                <input
+                  type="text"
+                  id="ct-name"
+                  name="name"
+                  class="form__input"
+                  placeholder="Enter your name"
+                  data-i18n-placeholder="form.namePlaceholder"
+                  required
+                  autocomplete="name"
+                />
+                <span class="form__error" id="ct-name-error" role="alert"></span>
+              </div>
+
+              <div class="form__group">
+                <label class="form__label" for="ct-email" data-i18n="form.emailLabel">Email Address</label>
+                <input
+                  type="email"
+                  id="ct-email"
+                  name="email"
+                  class="form__input"
+                  placeholder="you@example.com"
+                  data-i18n-placeholder="form.emailPlaceholder"
+                  required
+                  autocomplete="email"
+                />
+                <span class="form__error" id="ct-email-error" role="alert"></span>
+              </div>
+
+              <div class="form__group">
+                <label class="form__label" for="ct-message" data-i18n="contact.messageLabel">Message</label>
+                <textarea
+                  id="ct-message"
+                  name="message"
+                  rows="4"
+                  class="form__input form__textarea"
+                  placeholder="Tell me about your project or inquiry..."
+                  data-i18n-placeholder="contact.messagePlaceholder"
+                  required
+                ></textarea>
+                <span class="form__error" id="ct-message-error" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--full" data-magnetic data-i18n="contact.submitBtn">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#home" class="navbar__logo">
+          <span class="logo-badge">ZS</span>
+          <span class="logo-text" data-i18n="brand.name">Zeiad Soliman</span>
+        </a>
+        <p class="footer__tagline" data-i18n="footer.tagline">AI Engineer • Data Analyst • Front-End Developer</p>
+      </div>
+
+      <ul class="footer__links">
+        <li><a href="#home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#certificates" data-i18n="nav.certificates">Certificates</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="footer__socials">
+        <a href="https://www.linkedin.com/in/zeiad-soliman" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+          </svg>
+        </a>
+        <a href="https://github.com/zeiad000" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path>
+          </svg>
+        </a>
+        <a href="https://wa.me/201559737199" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.08c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.47.12.65-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.38z"></path>
+          </svg>
+        </a>
+        <a href="mailto:zeiadahmed64@gmail.com" class="icon-btn" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p data-i18n="footer.copyright">© 2026 Zeiad Soliman. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Action Buttons: WhatsApp & Back to Top -->
+  <div class="floating-actions">
+    <a
+      href="https://wa.me/201559737199"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="fab fab--whatsapp"
+      aria-label="Chat on WhatsApp"
+      data-i18n-aria-label="contact.whatsappAria"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.08c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.47.12.65-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.7-.17 1.38z"></path>
+      </svg>
+    </a>
+
+    <button
+      type="button"
+      class="fab fab--top"
+      id="back-to-top"
+      aria-label="Back to top"
+      data-i18n-aria-label="controls.backToTopAria"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+  </div>
+</body>
+</html>
